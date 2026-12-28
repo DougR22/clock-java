@@ -1,0 +1,46 @@
+# Compiled Java files
+*.class
+
+# Log files
+*.log
+
+# Java package files
+*.jar
+*.war
+*.ear
+*.nar
+
+# Build directories
+bin/
+out/
+build/
+target/
+dist/
+
+# Gradle
+.gradle/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code local settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
