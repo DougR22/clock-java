@@ -2,6 +2,8 @@
 
 [Clock.java](Clock.java) is a borderless Swing desktop clock. It shows the local time in 24-hour `HH:mm:ss` format, followed by a three-letter English weekday and a month/day date without leading zeros. For example, `14:05:09  Sun 2/4`.
 
+Code was generated in VS Code by Codex GPT-6.2 Sol with Medium reasoning effort.
+
 ## Requirements and launch
 
 Use a JDK with Swing on a computer with a graphical desktop. The single-file launch command requires JDK 11 or later. Swing comes with the JDK.

@@ -1,3 +1,7 @@
+/*
+ * This moveable resizable clock was generated in VS Code by Codex GPT-6.2 Sol with Medium reasoning effort.
+ */
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -21,9 +25,11 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
+/** A resizable desktop clock that displays the local time and date. */
 public class Clock {
     private static final DateTimeFormatter CLOCK_FORMAT =
             DateTimeFormatter.ofPattern("HH:mm:ss  EEE M/d", Locale.ENGLISH);
+    // Measure the longest display format so the clock has room for two-digit months and days.
     private static final String WIDEST_DISPLAY = "00:00:00  Wed 12/31";
     private static final Font CLOCK_FONT = new Font(Font.MONOSPACED, Font.BOLD, 16);
     private static final int RESIZE_MARGIN = 8;
@@ -47,6 +53,7 @@ public class Clock {
     };
 
     public static void main(String[] args) {
+        // Create the Swing interface on the event dispatch thread.
         SwingUtilities.invokeLater(Clock::showWindow);
     }
 
@@ -74,6 +81,7 @@ public class Clock {
         timeLabel.setText(LocalDateTime.now().format(CLOCK_FORMAT));
         window.setVisible(true);
 
+        // Poll several times per second so the label updates soon after the second changes.
         Timer timer = new Timer(200, event -> timeLabel.setText(LocalDateTime.now().format(CLOCK_FORMAT)));
         timer.start();
     }
@@ -84,6 +92,7 @@ public class Clock {
         int height = timeLabel.getHeight() - padding.top - padding.bottom;
         int smallest = 1;
         int largest = Math.max(smallest, height);
+        // Binary-search for the largest font that fits within the padded label.
         while (smallest < largest) {
             int size = smallest + (largest - smallest + 1) / 2;
             FontMetrics metrics = timeLabel.getFontMetrics(CLOCK_FONT.deriveFont((float) size));
@@ -98,6 +107,7 @@ public class Clock {
         }
     }
 
+    // On either axis, -1 marks the near edge, 1 the far edge, and 0 the interior.
     private static int resizeDirection(int position, int length) {
         if (position < RESIZE_MARGIN) {
             return -1;
@@ -142,6 +152,7 @@ public class Clock {
             public void mousePressed(MouseEvent event) {
                 if (SwingUtilities.isLeftMouseButton(event)) {
                     dragged = false;
+                    // Use screen coordinates because the label can move or resize during the drag.
                     dragStart = event.getLocationOnScreen();
                     startBounds = window.getBounds();
                     horizontalEdge = resizeDirection(event.getX(), timeLabel.getWidth());
@@ -156,7 +167,9 @@ public class Clock {
                 }
                 int dx = event.getXOnScreen() - dragStart.x;
                 int dy = event.getYOnScreen() - dragStart.y;
+                // Remember any movement so a drag cannot also cycle the background color.
                 dragged |= dx != 0 || dy != 0;
+                // Dragging the interior moves the window. Dragging an edge or corner resizes it.
                 if (horizontalEdge == 0 && verticalEdge == 0) {
                     window.setLocation(startBounds.x + dx, startBounds.y + dy);
                     return;
@@ -166,6 +179,7 @@ public class Clock {
                 int height = Math.max(MIN_HEIGHT, startBounds.height + verticalEdge * dy);
                 int x = startBounds.x;
                 int y = startBounds.y;
+                // Anchor the opposite edge when resizing from the left or top, even at the minimum size.
                 if (horizontalEdge < 0) {
                     x += startBounds.width - width;
                 }
